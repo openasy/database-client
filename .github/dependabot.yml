@@ -1,0 +1,13 @@
+# ADR 0009: an update bot opens one pull request a week for the minor and patch updates of each kind, and one for every
+# new major. A maintainer merges them once CI passes.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
